@@ -13,6 +13,6 @@ class Unit extends Model
 
     public function products()
     {
-        return $this->hasMany(Products::class, 'unit_id', 'id');
+        return $this->hasMany(Product::class, 'unit_id', 'id');
     }
 }

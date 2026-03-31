@@ -14,8 +14,9 @@ return new class extends Migration
     {
         Schema::create('deliveries', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('so_id')->constrained('sales_orders');
+            $table->foreignId('invoice_id')->constrained('invoices');
             $table->foreignId('cart_id')->constrained('carts');
+            $table->foreignId('route_id')->constrained('routes');
             $table->enum('status', array_column(DeliveryStatus::cases(), 'value'))->default(DeliveryStatus::Pending->value);
             $table->timestamp('delivered_at')->nullable();
             $table->timestamps();

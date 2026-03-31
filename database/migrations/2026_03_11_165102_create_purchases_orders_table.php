@@ -1,5 +1,6 @@
 <?php
 
+use App\Enums\Currency;
 use App\Enums\PurchaseOrderStatus;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
@@ -16,6 +17,14 @@ return new class extends Migration
             $table->id();
             $table->foreignId('supplier_id')->constrained('suppliers');
             $table->enum('status', array_column(PurchaseOrderStatus::cases(), 'value'))->default(PurchaseOrderStatus::Draft->value);
+            
+            $table->enum('currency', array_column(Currency::cases(), 'value'))->default(Currency::USD->value);
+            
+            $table->decimal('subtotal',10,2);
+            $table->decimal('delivery_amount',10,2)->nullable()->default(0.00);
+            $table->decimal('tax_amount',10,2)->default(0.00);
+            $table->decimal('discount_amount',10,2)->default(0.00);
+            
             $table->decimal('total',10,2);
             $table->timestamps();
             $table->softDeletes();

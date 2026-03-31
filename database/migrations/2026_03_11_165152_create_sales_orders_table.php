@@ -1,5 +1,6 @@
 <?php
 
+use App\Enums\Currency;
 use App\Enums\SalesOrderStatus;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
@@ -17,6 +18,8 @@ return new class extends Migration
             $table->foreignId('customer_id')->constrained('customers');
             $table->foreignId('cart_id')->constrained('carts');
             $table->enum('status', array_column(SalesOrderStatus::cases(), 'value'))->default(SalesOrderStatus::Draft->value);
+            
+            $table->enum('currency', array_column(Currency::cases(), 'value'))->default(Currency::USD->value);
             
             $table->decimal('subtotal',10,2);
             

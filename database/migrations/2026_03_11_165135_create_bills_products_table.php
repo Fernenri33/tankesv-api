@@ -15,10 +15,19 @@ return new class extends Migration
             $table->id();
             $table->foreignId('product_id')->constrained('products');
             $table->foreignId(column: 'bill_id')->constrained('bills');
+            
+            $table->string('product_name_snapshot');
+            $table->string('product_sku_snapshot')->nullable();
+
             $table->decimal('qty',10,2);
             $table->boolean('case_type')->default(false);
             $table->decimal('unit_price',10,2);
-            $table->decimal('total',10,2);
+            
+            $table->decimal('subtotal',10,2); // unit_price x qty
+            $table->decimal('tax_amount',10,2)->default(0.00);
+            $table->decimal('discount_amount',10,2)->default(0.00);
+            
+            $table->decimal('total',10,2); // subtotal + tax - discount
             $table->timestamps();
             $table->softDeletes();
         });

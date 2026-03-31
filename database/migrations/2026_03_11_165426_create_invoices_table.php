@@ -19,6 +19,8 @@ return new class extends Migration
             $table->foreignId('cart_id')->constrained('carts');
             $table->enum('status', array_column(InvoiceStatus::cases(), 'value'))->default(InvoiceStatus::Draft->value);
             
+            $table->enum('currency', array_column(Currency::cases(), 'value'))->default(Currency::USD->value);
+            
             $table->decimal('subtotal',10,2);
             
             $table->decimal('cupon_amount',10,2);

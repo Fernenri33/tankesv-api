@@ -1,6 +1,7 @@
 <?php
 
 use App\Enums\CartStatus;
+use App\Enums\Currency;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
@@ -17,6 +18,8 @@ return new class extends Migration
             $table->foreignId('customer_id')->constrained('customers');
             $table->foreignId('address_id')->nullable()->constrained('addresses');
             $table->enum('status', array_column(CartStatus::cases(), 'value'))->default(CartStatus::Draft->value);
+            
+            $table->enum('currency', array_column(Currency::cases(), 'value'))->default(Currency::USD->value);
             
             $table->decimal('subtotal');
 

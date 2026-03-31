@@ -14,6 +14,7 @@ return new class extends Migration
         Schema::create('carts_products', function (Blueprint $table) {
             $table->id();
             $table->foreignId('price_id')->constrained('prices');
+            $table->foreignId('cart_id')->constrained('carts');
             $table->decimal('product_qty',10,2);
             $table->decimal('price_qty',10,2)->nullable();
             $table->boolean('case_type')->default(false);

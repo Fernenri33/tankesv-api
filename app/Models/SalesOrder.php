@@ -30,16 +30,16 @@ class SalesOrder extends Model
 
     public function customer()
     {
-        return $this->belongsTo(Customers::class, 'customer_id');
+        return $this->belongsTo(Customer::class, 'customer_id');
     }
 
     public function cart()
     {
-        return $this->belongsTo(Carts::class, 'cart_id');
+        return $this->belongsTo(Cart::class, 'cart_id');
     }
 
     public function products()
     {
-        return $this->hasMany(SoProducts::class, 'so_id');
+        return $this->hasMany(SoProduct::class, 'so_id');
     }
 }

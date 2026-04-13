@@ -40,6 +40,6 @@ class Bill extends Model
 
     public function products()
     {
-        return $this->hasMany(BillsProducts::class, 'bill_id');
+        return $this->hasMany(BillProduct::class, 'bill_id');
     }
 }

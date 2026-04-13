@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Tax extends Model
@@ -22,6 +23,11 @@ class Tax extends Model
         'is_active' => 'boolean',
     ];
 
+    public function products(): BelongsToMany
+    {
+        return $this->belongsToMany(Product::class, 'product_taxes');
+    }
+    
     public function productTaxes(): HasMany
     {
         return $this->hasMany(ProductTax::class, 'tax_id');

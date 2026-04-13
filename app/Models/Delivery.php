@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 class Delivery extends Model
 {
     protected $fillable = [
-        'so_id',
+        'invoice_id',
         'cart_id',
         'status',
         'delivered_at',
@@ -19,7 +19,7 @@ class Delivery extends Model
         'delivered_at' => 'datetime',
     ];
 
-    public function salesOrder()
+    public function Invoice()
     {
         return $this->belongsTo(Invoice::class, 'invoice_id');
     }

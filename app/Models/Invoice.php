@@ -30,16 +30,21 @@ class Invoice extends Model
 
     public function customer()
     {
-        return $this->belongsTo(Customers::class, 'customer_id');
+        return $this->belongsTo(Customer::class, 'customer_id');
     }
 
     public function cart()
     {
-        return $this->belongsTo(Carts::class, 'cart_id');
+        return $this->belongsTo(Cart::class, 'cart_id');
     }
 
     public function products()
     {
-        return $this->hasMany(InvoicesProducts::class, 'invoice_id');
+        return $this->hasMany(InvoiceProduct::class, 'invoice_id');
+    }
+    
+        public function delivery()
+    {
+        return $this->hasOne(delivery::class, 'invoice_id');
     }
 }

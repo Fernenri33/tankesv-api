@@ -17,7 +17,7 @@ return new class extends Migration
             $table->string('place_id');
             $table->string('url_google_maps');
             $table->string('formatted_address');
-            $table->string('name_restarant');
+            $table->string('name_restaurant');
             $table->string('street_number');
             $table->string('neighborhood');
             $table->string('locality');

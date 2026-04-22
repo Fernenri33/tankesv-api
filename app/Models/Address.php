@@ -3,15 +3,17 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Address extends Model
 {
+    use SoftDeletes;
     protected $fillable = [
         'customer_id',
         'place_id',
         'url_google_maps',
         'formatted_address',
-        'name_restarant',
+        'name_restaurant',
         'street_number',
         'neighborhood',
         'locality',

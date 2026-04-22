@@ -13,7 +13,12 @@ return new class extends Migration
     {
         Schema::create('suppliers', function (Blueprint $table) {
             $table->id();
-            $table->string("name",100)->unique();
+            $table->string("given_name",100)->unique();
+            $table->string("family_name",100)->unique();
+            $table->string("display_name",100)->unique();
+            $table->string("company_name",100)->unique();
+            $table->string("email", 254)->unique();
+            $table->string("phone", 20)->unique();
             $table->timestamps();
             $table->softDeletes();
         });

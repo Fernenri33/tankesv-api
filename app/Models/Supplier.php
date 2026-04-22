@@ -10,7 +10,12 @@ class Supplier extends Model
     use SoftDeletes;
 
     protected $fillable = [
-        'name',
+        'given_name',
+        'family_name',
+        'display_name',
+        'company_name',
+        'email',
+        'phone',
     ];
 
     protected $casts = [

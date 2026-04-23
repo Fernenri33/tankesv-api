@@ -8,8 +8,12 @@ class Customer extends Model
 {
     protected $fillable = [
         'user_id',
-        'name',
-        'restaurant_name',
+        'given_name',
+        'family_name',
+        'display_name',
+        'company_name',
+        'email',
+        'phone'
     ];
 
     public function user()

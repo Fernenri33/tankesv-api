@@ -33,7 +33,7 @@ class CustomerController extends Controller
      */
     public function show(Customer $customer)
     {
-        return $this->successResponse($customer,'api.show.retrived_single');
+        return $this->successResponse($customer,'api.customer.retrived_single');
     }
 
     /**

@@ -22,7 +22,7 @@ return new class extends Migration
             $table->boolean('is_active')->default(true);
             $table->integer('qty_hand');
             $table->integer('qty_reserved');
-            $table->integer('case_unit');
+            //$table->integer('case_unit');
             $table->timestamps();
             $table->softDeletes();
         });
